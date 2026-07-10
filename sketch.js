@@ -10,9 +10,12 @@ function draw() {
     background("#f7f7ef");
     let startX = 20;
     let startY = 20;
+
+    const rows = Math.ceil(window.innerWidth / 60);
+    const columns = Math.ceil(window.innerHeight / 60);
     
-    for (let i = 0; i < 8; i++) {
-        for (let j = 0; j < 8; j++) {
+    for (let i = 0; i < rows; i++) {
+        for (let j = 0; j < columns; j++) {
             startX = 60 * i
             startY = 60 * j
             
@@ -24,10 +27,11 @@ function draw() {
 
 // Source: https://www.graphicpear.com/houndstooth-seamless-pattern/
 class Houndstooth {
-    constructor(startX, startY, backgroundColour) {
+    constructor(startX, startY, backgroundColour, size) {
         this.startX = startX
         this.startY = startY
         this.backgroundColour = backgroundColour
+        this.size = size || 30
     }
     
     display() {
