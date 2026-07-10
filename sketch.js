@@ -1,5 +1,9 @@
 function setup() {
-    createCanvas(400, 400);
+    createCanvas(window.innerWidth, window.innerHeight);
+}
+
+function windowResized() {
+    resizeCanvas(window.innerWidth, window.innerHeight);
 }
 
 function draw() {
