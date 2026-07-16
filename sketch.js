@@ -2,25 +2,43 @@ function setup() {
     createCanvas(window.innerWidth, window.innerHeight);
 }
 
+// wrap offsets to keep values reasonable
+const OFFSET_SIZE = 60;
+
+// pattern offset for animation
+let patternOffsetX = 0;
+let patternOffsetY = 0;
+
 function windowResized() {
     resizeCanvas(window.innerWidth, window.innerHeight);
 }
 
 function draw() {
     background("#f7f7ef");
-    let startX = 20;
-    let startY = 20;
 
-    const rows = Math.ceil(window.innerWidth / 60);
-    const columns = Math.ceil(window.innerHeight / 60);
-    
-    for (let i = 0; i < rows; i++) {
-        for (let j = 0; j < columns; j++) {
-            startX = 60 * i
-            startY = 60 * j
-            
-            const t = new Houndstooth(startX, startY, "#181a46")
-            t.display()
+    const patternMovementSpeed = 1
+
+    // move pattern diagonally from bottom-left to top-right
+    patternOffsetX -= patternMovementSpeed;
+    patternOffsetY += patternMovementSpeed;
+
+    patternOffsetX = (patternOffsetX + OFFSET_SIZE) % OFFSET_SIZE;
+    patternOffsetY = patternOffsetY % OFFSET_SIZE;
+
+    createHoundstoothPattern(patternOffsetX, patternOffsetY);
+}
+
+function createHoundstoothPattern(offsetX = 0, offsetY = 0) {
+    const cols = Math.ceil(window.innerWidth / OFFSET_SIZE) + 1;
+    const rows = Math.ceil(window.innerHeight / OFFSET_SIZE) + 1;
+
+    for (let i = 0; i < cols; i++) {
+        for (let j = 0; j < rows; j++) {
+            const startX = i * OFFSET_SIZE - offsetX;
+            const startY = j * OFFSET_SIZE - offsetY;
+
+            const t = new Houndstooth(startX, startY, "#181a46");
+            t.display();
         }
     }
 }
